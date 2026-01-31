@@ -1,0 +1,1077 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>帕洛丁精酿啤酒原料风味介绍｜品牌导航</title>
+  <meta name="description" content="帕洛丁精酿啤酒原料风味介绍：麦芽、啤酒花、酵母与辅料的风味与应用。对外展示型导航官网，支持搜索与分类筛选。" />
+  <meta name="theme-color" content="#0b0d12" />
+  <style>
+    :root{
+      --bg:#070910;
+      --panel:#0d1020;
+      --panel2:#0a0d18;
+      --text:#eef1fb;
+      --muted:#a7b0c7;
+      --line:#1c2540;
+      --brand:#7c5cff;
+      --brand2:#23c7a9;
+      --warn:#ffcc66;
+      --danger:#ff6b6b;
+      --shadow: 0 12px 34px rgba(0,0,0,.45);
+      --radius:18px;
+      --radius2:24px;
+      --font: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", Arial;
+    }
+    [data-theme="light"]{
+      --bg:#f6f7fb;
+      --panel:#ffffff;
+      --panel2:#f2f4ff;
+      --text:#0f1220;
+      --muted:#5c647a;
+      --line:#e6e9f5;
+      --shadow: 0 10px 28px rgba(10,20,40,.10);
+      --brand:#5a4cff;
+      --brand2:#0aa58b;
+      --warn:#b06b00;
+      --danger:#d94141;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:var(--font);
+      color:var(--text);
+      background:
+        radial-gradient(1100px 700px at 12% -10%, rgba(124,92,255,.30), transparent 55%),
+        radial-gradient(900px 600px at 88% 10%, rgba(35,199,169,.22), transparent 55%),
+        radial-gradient(700px 500px at 40% 90%, rgba(255,204,102,.12), transparent 55%),
+        var(--bg);
+    }
+    a{color:inherit;text-decoration:none}
+    button, input, select, textarea{
+      font:inherit;
+      color:inherit;
+      background:transparent;
+      border:1px solid var(--line);
+      border-radius:14px;
+      padding:10px 12px;
+      outline:none;
+    }
+    button{cursor:pointer}
+    button.primary{
+      border-color:transparent;
+      background: linear-gradient(135deg, var(--brand), rgba(124,92,255,.72));
+      box-shadow: var(--shadow);
+    }
+    button.ghost:hover, button.icon:hover{background:rgba(255,255,255,.06)}
+    [data-theme="light"] button.ghost:hover,
+    [data-theme="light"] button.icon:hover{background:rgba(20,30,60,.06)}
+    .container{max-width:1100px;margin:0 auto;padding:0 18px}
+    .pill{
+      display:inline-flex; gap:8px; align-items:center;
+      padding:8px 10px;border-radius:999px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.04);
+    }
+    [data-theme="light"] .pill{background: rgba(20,30,60,.04)}
+    .muted{color:var(--muted)}
+    .kbd{
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      border:1px solid var(--line);
+      border-bottom-width:2px;
+      padding:2px 6px;
+      border-radius:8px;
+      font-size:12px;
+      color:var(--muted);
+      background: rgba(255,255,255,.03);
+    }
+    .topbar{
+      position:sticky; top:0; z-index:30;
+      backdrop-filter: blur(12px);
+      background: rgba(7,9,16,.50);
+      border-bottom:1px solid rgba(255,255,255,.08);
+    }
+    [data-theme="light"] .topbar{
+      background: rgba(255,255,255,.72);
+      border-bottom:1px solid var(--line);
+    }
+    .topbarInner{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:14px 0;
+      gap:12px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      min-width:260px;
+    }
+    .logo{
+      width:40px;height:40px;border-radius:16px;
+      background: conic-gradient(from 210deg, var(--brand), var(--brand2), var(--brand));
+      box-shadow: var(--shadow);
+      position:relative;
+      flex:0 0 auto;
+    }
+    .logo:after{
+      content:""; position:absolute; inset:10px; border-radius:12px;
+      background: rgba(0,0,0,.25);
+    }
+    [data-theme="light"] .logo:after{background: rgba(255,255,255,.45)}
+    .brandTitle{line-height:1.1}
+    .brandTitle b{display:block;font-size:14px;letter-spacing:.4px}
+    .brandTitle small{color:var(--muted);font-size:12px}
+    .navLinks{display:flex; gap:14px; align-items:center; flex-wrap:wrap}
+    .navLinks a{
+      font-size:13px; color:var(--muted);
+      padding:8px 10px; border-radius:999px;
+    }
+    .navLinks a:hover{color:var(--text); background:rgba(255,255,255,.06)}
+    [data-theme="light"] .navLinks a:hover{background:rgba(20,30,60,.06)}
+    .actions{display:flex; gap:10px; align-items:center}
+    .icon{width:40px;height:40px;border-radius:14px;display:grid;place-items:center}
+
+    /* Hero */
+    .hero{padding:34px 0 18px}
+    .heroGrid{
+      display:grid;
+      grid-template-columns: 1.3fr .7fr;
+      gap:16px;
+      align-items:stretch;
+    }
+    @media(max-width:960px){ .heroGrid{grid-template-columns:1fr} }
+    .card{
+      border:1px solid var(--line);
+      border-radius: var(--radius2);
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    [data-theme="light"] .card{
+      background: linear-gradient(180deg, rgba(255,255,255,1), rgba(245,247,255,1));
+    }
+    .heroLeft{padding:22px}
+    .heroLeft h1{
+      margin:0;
+      font-size:34px;
+      letter-spacing:.2px;
+      line-height:1.15;
+    }
+    @media(max-width:520px){ .heroLeft h1{font-size:28px} }
+    .heroLeft p{
+      margin:12px 0 0 0;
+      color:var(--muted);
+      font-size:14.5px;
+      line-height:1.65;
+      max-width: 58ch;
+    }
+    .heroBadges{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+    .heroCta{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}
+    .heroRight{padding:18px}
+    .statGrid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:10px;
+    }
+    .stat{
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      padding:12px;
+      background: rgba(0,0,0,.06);
+    }
+    [data-theme="light"] .stat{background: rgba(20,30,60,.03)}
+    .stat b{display:block;font-size:18px}
+    .stat small{color:var(--muted)}
+    .note{
+      margin-top:10px;
+      border:1px dashed rgba(124,92,255,.50);
+      background: rgba(124,92,255,.10);
+      border-radius: var(--radius);
+      padding:12px;
+      color:var(--muted);
+      line-height:1.6;
+      font-size:13px;
+    }
+
+    /* Section header */
+    .section{padding:18px 0}
+    .sectionHead{
+      display:flex; justify-content:space-between; align-items:flex-end; gap:10px;
+      margin: 8px 0 12px;
+      flex-wrap:wrap;
+    }
+    .sectionHead h2{margin:0;font-size:18px}
+    .sectionHead p{margin:6px 0 0 0;color:var(--muted);font-size:13px;line-height:1.55}
+    .filters{
+      display:flex; gap:10px; flex-wrap:wrap; align-items:center;
+    }
+    .search{
+      display:flex; gap:10px; flex:1; min-width: 280px;
+    }
+    .search input{flex:1}
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:12px;
+    }
+    @media(max-width:980px){ .grid{grid-template-columns: repeat(2, 1fr)} }
+    @media(max-width:560px){ .grid{grid-template-columns: 1fr} }
+
+    .tile{
+      padding:14px;
+      border-radius: var(--radius2);
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      transition: transform .12s ease, border-color .12s ease, background .12s ease;
+      cursor:pointer;
+      min-height: 122px;
+      position:relative;
+    }
+    [data-theme="light"] .tile{background: rgba(20,30,60,.03)}
+    .tile:hover{transform: translateY(-2px); border-color: rgba(124,92,255,.40); background: rgba(124,92,255,.08)}
+    .tileTop{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+    .tile h3{margin:0;font-size:14.5px;line-height:1.35}
+    .tile p{margin:8px 0 0 0;color:var(--muted);font-size:13px;line-height:1.55}
+    .chip{
+      font-size:12px;
+      padding:4px 8px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      color:var(--muted);
+      white-space:nowrap;
+    }
+    .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+    .dot{
+      width:10px;height:10px;border-radius:50%;
+      display:inline-block;
+      margin-right:8px;
+      box-shadow: 0 0 0 3px rgba(255,255,255,.10);
+      vertical-align:middle;
+    }
+
+    /* Modal */
+    .modalOverlay{
+      position:fixed; inset:0; z-index:60;
+      background: rgba(0,0,0,.55);
+      display:none;
+      align-items:center; justify-content:center;
+      padding: 18px;
+    }
+    .modal{
+      width:min(920px, 100%);
+      border-radius: 26px;
+      border:1px solid rgba(255,255,255,.10);
+      background: linear-gradient(180deg, rgba(15,18,30,.92), rgba(12,14,22,.92));
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      backdrop-filter: blur(14px);
+    }
+    [data-theme="light"] .modal{
+      background: linear-gradient(180deg, rgba(255,255,255,.94), rgba(245,247,255,.96));
+      border:1px solid var(--line);
+    }
+    .modalHeader{
+      display:flex; justify-content:space-between; align-items:flex-start; gap:12px;
+      padding:16px 16px 12px;
+      border-bottom:1px solid var(--line);
+    }
+    .modalHeader h3{margin:0;font-size:18px}
+    .modalHeader p{margin:6px 0 0 0;color:var(--muted);font-size:13px;line-height:1.55}
+    .modalBody{padding:16px}
+    .metaGrid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:12px;
+    }
+    @media(max-width:720px){ .metaGrid{grid-template-columns: 1fr} }
+    .meta{
+      border:1px solid var(--line);
+      border-radius: var(--radius2);
+      padding:12px;
+      background: rgba(255,255,255,.03);
+    }
+    [data-theme="light"] .meta{background: rgba(20,30,60,.03)}
+    .meta b{
+      display:block; font-size:12px; letter-spacing:.12em;
+      text-transform: uppercase; color: var(--muted);
+      margin-bottom:6px;
+    }
+    .kv{display:flex;gap:10px;align-items:flex-start}
+    .kv .k{width:96px;color:var(--muted);font-size:13px}
+    .kv .v{flex:1;font-size:13px;line-height:1.65}
+    .modalFooter{
+      padding: 12px 16px 16px;
+      border-top:1px solid var(--line);
+      display:flex; gap:10px; flex-wrap:wrap; align-items:center;
+    }
+    .spacer{flex:1}
+    .closeX{border-radius:14px}
+    .toast{
+      position:fixed; left:50%; bottom:18px;
+      transform: translateX(-50%);
+      background: rgba(10,12,18,.86);
+      border:1px solid rgba(255,255,255,.12);
+      color:#fff;
+      padding:10px 12px;
+      border-radius:999px;
+      box-shadow: var(--shadow);
+      display:none;
+      z-index:999;
+      font-size:13px;
+      backdrop-filter: blur(10px);
+    }
+    [data-theme="light"] .toast{
+      background: rgba(15,18,30,.88);
+      border-color: rgba(255,255,255,.22);
+    }
+
+    /* About / FAQ / Contact */
+    .twoCol{
+      display:grid; grid-template-columns: 1fr 1fr; gap:12px;
+    }
+    @media(max-width:900px){ .twoCol{grid-template-columns:1fr} }
+    .qa{padding:14px;border:1px solid var(--line);border-radius: var(--radius2);background: rgba(255,255,255,.03)}
+    [data-theme="light"] .qa{background: rgba(20,30,60,.03)}
+    .qa b{display:block}
+    .qa p{margin:8px 0 0;color:var(--muted);line-height:1.6;font-size:13px}
+    .footer{
+      padding:22px 0 26px;
+      border-top:1px solid rgba(255,255,255,.08);
+      margin-top:18px;
+      color:var(--muted);
+      font-size:12.5px;
+    }
+    [data-theme="light"] .footer{border-top:1px solid var(--line)}
+    .footerGrid{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+    .sr{position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden;}
+  </style>
+</head>
+
+<body>
+  <!-- Topbar -->
+  <header class="topbar">
+    <div class="container">
+      <div class="topbarInner">
+        <a class="brand" href="#top" aria-label="回到顶部">
+          <div class="logo" aria-hidden="true"></div>
+          <div class="brandTitle">
+            <b>帕洛丁 Paladin Brewing</b>
+            <small>精酿原料风味介绍 · 导航官网</small>
+          </div>
+        </a>
+
+        <nav class="navLinks" aria-label="页面导航">
+          <a href="#ingredients">原料导航</a>
+          <a href="#about">关于我们</a>
+          <a href="#faq">FAQ</a>
+          <a href="#contact">联系</a>
+        </nav>
+
+        <div class="actions">
+          <button class="icon ghost" id="btnTheme" title="切换明暗模式 (T)">🌓</button>
+          <button class="primary" id="btnPrimaryCta" title="跳到原料导航">立即查看</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <main id="top" class="container">
+    <section class="hero">
+      <div class="heroGrid">
+        <div class="card">
+          <div class="heroLeft">
+            <h1>用一张“原料风味地图”<br/>讲清帕洛丁的精酿风味哲学</h1>
+            <p>
+              这里把我们常用的麦芽、啤酒花、酵母与辅料做成可搜索的风味导航，
+              让你快速理解每一款酒的香气来源、口感结构与搭配逻辑。
+              适合消费者浏览，也方便合作伙伴对齐风味语言。
+            </p>
+
+            <div class="heroBadges">
+              <span class="pill">⚡ 30 秒看懂风味</span>
+              <span class="pill">🔎 搜索 + 分类筛选</span>
+              <span class="pill">📌 一键复制速记</span>
+              <span class="pill">🌗 明暗主题</span>
+            </div>
+
+            <div class="heroCta">
+              <button class="primary" id="btnGoIngredients">开始探索原料</button>
+              <button class="ghost" id="btnCopySite">复制本页链接</button>
+              <span class="muted">快捷键：<span class="kbd">/</span> 搜索 · <span class="kbd">T</span> 主题</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="heroRight">
+            <div class="statGrid">
+              <div class="stat">
+                <b id="statCount">—</b>
+                <small>已收录原料条目</small>
+              </div>
+              <div class="stat">
+                <b>4</b>
+                <small>大类原料体系</small>
+              </div>
+              <div class="stat">
+                <b>12+</b>
+                <small>风味标签</small>
+              </div>
+              <div class="stat">
+                <b>100%</b>
+                <small>纯前端 · 可离线</small>
+              </div>
+            </div>
+
+            <div class="note">
+              <b style="color:var(--text)">对外展示建议</b><br/>
+              把你们“主打原料/独家供应/酒款故事”补进数据里，就能形成更强的品牌内容资产。
+              这页也能直接嵌到官网里（作为“风味百科”栏目）。
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ingredients -->
+    <section id="ingredients" class="section">
+      <div class="sectionHead">
+        <div>
+          <h2>原料风味导航</h2>
+          <p>点击任意卡片查看详情。你也可以在搜索框输入：Citra / Voss / 燕麦 / 慕尼黑…</p>
+        </div>
+        <div class="filters" aria-label="筛选工具栏">
+          <div class="search">
+            <input id="q" placeholder="搜索原料、风味、适配风格…" autocomplete="off" />
+            <button class="icon ghost" id="btnClear" title="清空 (Esc)">✕</button>
+          </div>
+          <select id="type" title="类别筛选">
+            <option value="all">全部类别</option>
+            <option value="malt">麦芽</option>
+            <option value="hop">啤酒花</option>
+            <option value="yeast">酵母</option>
+            <option value="adjunct">辅料</option>
+          </select>
+          <select id="flavor" title="风味筛选">
+            <option value="all">全部风味</option>
+            <option value="citrus">柑橘</option>
+            <option value="tropical">热带水果</option>
+            <option value="pine">松脂/树脂</option>
+            <option value="floral">花香</option>
+            <option value="spice">香料</option>
+            <option value="caramel">焦糖/太妃</option>
+            <option value="roast">烘烤/咖啡</option>
+            <option value="bread">面包/饼干</option>
+            <option value="stonefruit">核果</option>
+            <option value="banana">香蕉/酯香</option>
+            <option value="clove">丁香/酚香</option>
+            <option value="clean">干净中性</option>
+            <option value="silky">顺滑口感</option>
+          </select>
+          <select id="sort" title="排序">
+            <option value="popular">常用优先</option>
+            <option value="az">名称 A-Z</option>
+            <option value="type">按类别</option>
+          </select>
+          <button class="ghost" id="btnReset">重置</button>
+        </div>
+      </div>
+
+      <div class="grid" id="grid"></div>
+      <div style="margin-top:10px; display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+        <span class="pill"><span class="dot" style="background:var(--warn);"></span><span class="muted">麦芽</span></span>
+        <span class="pill"><span class="dot" style="background:var(--brand2);"></span><span class="muted">啤酒花</span></span>
+        <span class="pill"><span class="dot" style="background:var(--brand);"></span><span class="muted">酵母</span></span>
+        <span class="pill"><span class="dot" style="background:rgba(255,255,255,.55);"></span><span class="muted">辅料</span></span>
+        <span class="muted" id="countText" style="margin-left:auto;"></span>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="section">
+      <div class="sectionHead">
+        <div>
+          <h2>关于帕洛丁</h2>
+          <p>把风味说清楚，把体验做扎实：我们用原料语言去设计每一杯精酿。</p>
+        </div>
+      </div>
+
+      <div class="twoCol">
+        <div class="card" style="padding:16px;">
+          <b>我们的风味方法</b>
+          <p class="muted" style="line-height:1.7;margin:10px 0 0;">
+            以“结构”和“香气层次”为核心：基底麦芽提供酒体与底味；啤酒花构建香气主轴；酵母决定发酵轮廓；
+            辅料用于口感与个性化表达。你在上面的导航里看到的每条“搭配建议”，就是我们内部的风味词典外化。
+          </p>
+          <div style="height:12px"></div>
+          <div class="pill">✅ 适合消费者：看懂香气来源</div>
+          <div style="height:10px"></div>
+          <div class="pill">✅ 适合渠道伙伴：对齐风味描述</div>
+        </div>
+
+        <div class="card" style="padding:16px;">
+          <b>合作与定制</b>
+          <p class="muted" style="line-height:1.7;margin:10px 0 0;">
+            如果你希望做联名、定制酒款或企业礼赠，我们可以从“目标人群风味偏好”出发反推配方结构，
+            输出可落地的风味方案与故事表达。
+          </p>
+          <div style="height:12px"></div>
+          <button class="primary" id="btnContactCta">联系合作</button>
+          <button class="ghost" id="btnDownloadHint" style="margin-left:10px;">如何上线到公网</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section">
+      <div class="sectionHead">
+        <div>
+          <h2>FAQ</h2>
+          <p>消费者常见问题：我们把答案写得更直白一点。</p>
+        </div>
+      </div>
+
+      <div class="twoCol">
+        <div class="qa">
+          <b>为什么同一款酒会“果香更明显/更弱”？</b>
+          <p>酒花批次、干投时间与温度、发酵温度、充氧与投菌量都会影响香气呈现。我们会用工艺参数把波动压到可控范围。</p>
+        </div>
+        <div class="qa">
+          <b>“浑浊 IPA”的浑浊来自哪里？</b>
+          <p>主要来自高蛋白谷物（燕麦/小麦）、酒花多酚以及特定酵母发酵带来的悬浮物结构，不等于“不干净”。</p>
+        </div>
+        <div class="qa">
+          <b>我不喝苦的，有推荐吗？</b>
+          <p>可以优先选果香型（柑橘/热带）但苦度更低的酒款，或选择以麦芽甜感与顺滑口感为主的风格。</p>
+        </div>
+        <div class="qa">
+          <b>这页数据可以扩充吗？</b>
+          <p>可以。你只需要在代码里的 DATA 数组里新增条目（我下面也会教你怎么改）。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="section">
+      <div class="sectionHead">
+        <div>
+          <h2>联系</h2>
+          <p>把你的需求发给我们：联名、定制、渠道合作、活动供酒等。</p>
+        </div>
+      </div>
+
+      <div class="card" style="padding:16px;">
+        <div class="twoCol">
+          <div>
+            <b>快速联系（示例）</b>
+            <p class="muted" style="margin:8px 0 0; line-height:1.7;">
+              你可以把下面信息改成自己的：邮箱、微信、电话、地址、社媒链接等。<br/>
+              为了“纯前端单文件”，这里不做表单提交（你后续想接表单我也能帮你接）。
+            </p>
+            <div style="height:10px"></div>
+            <div class="pill">📮 邮箱：<span id="contactEmail">hello@paladinbrew.example</span></div>
+            <div style="height:10px"></div>
+            <div class="pill">💬 微信：<span id="contactWechat">PaladinBrew</span></div>
+            <div style="height:10px"></div>
+            <div class="pill">📍 地址：<span id="contactAddr">（填写门店/酒厂地址）</span></div>
+          </div>
+
+          <div>
+            <b>对外文案建议</b>
+            <p class="muted" style="margin:8px 0 0; line-height:1.7;">
+              对外展示时，建议你把“原料”跟“酒款”关联起来：<br/>
+              例如：某款 Hazy IPA 使用 Citra + Mosaic，并加入燕麦提升顺滑口感，配合果香酵母形成“果汁感”。
+            </p>
+            <div style="height:12px"></div>
+            <button class="primary" id="btnCopyContact">复制联系信息</button>
+            <button class="ghost" id="btnOpenSearch" style="margin-left:10px;">打开品牌搜索</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="footerGrid">
+        <div>
+          © <span id="year"></span> 帕洛丁 Paladin Brewing · 原料风味介绍导航
+          <div class="muted" style="margin-top:6px;">本页面纯前端 · 可离线 · 可部署到 GitHub Pages/Netlify/Vercel</div>
+        </div>
+        <div class="muted">
+          快捷键：<span class="kbd">/</span> 搜索 · <span class="kbd">Esc</span> 清空 · <span class="kbd">T</span> 主题
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Modal -->
+  <div class="modalOverlay" id="modalOverlay" role="dialog" aria-modal="true" aria-label="原料详情弹窗">
+    <div class="modal" role="document">
+      <div class="modalHeader">
+        <div>
+          <h3 id="mName">—</h3>
+          <p id="mDesc">—</p>
+        </div>
+        <div style="display:flex; gap:10px; align-items:flex-start;">
+          <button class="icon ghost" id="btnFav" title="收藏/取消收藏">☆</button>
+          <button class="icon ghost closeX" id="btnClose" title="关闭">✕</button>
+        </div>
+      </div>
+      <div class="modalBody">
+        <div class="chips" id="mTags"></div>
+        <div style="height:12px"></div>
+        <div class="metaGrid">
+          <div class="meta">
+            <b>类别</b>
+            <div id="mType" class="muted">—</div>
+          </div>
+          <div class="meta">
+            <b>常见风味</b>
+            <div id="mFlavors" class="muted">—</div>
+          </div>
+          <div class="meta">
+            <b>推荐风格</b>
+            <div id="mStyles" class="muted">—</div>
+          </div>
+          <div class="meta">
+            <b>使用建议</b>
+            <div id="mUsage" class="muted">—</div>
+          </div>
+          <div class="meta" style="grid-column: 1 / -1;">
+            <b>搭配建议 & 注意要点</b>
+            <div class="kv" style="margin-top:6px;">
+              <div class="k">搭配</div>
+              <div class="v" id="mPairs">—</div>
+            </div>
+            <div class="kv" style="margin-top:8px;">
+              <div class="k">要点</div>
+              <div class="v" id="mTips">—</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modalFooter">
+        <button class="ghost" id="btnCopyNote">📋 复制这条速记</button>
+        <button class="ghost" id="btnOpenGoogle">🌐 打开相关搜索</button>
+        <span class="spacer"></span>
+        <span class="muted">提示：点击卡片打开详情</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/** ========= 你主要改这里：对外展示的数据 =========
+ * 建议：每条原料加上“更好理解的对外描述”，不要太技术。
+ */
+const DATA = [
+  // 麦芽
+  {
+    id:"m_pilsner",
+    name:"皮尔森麦芽（Pilsner Malt）",
+    type:"malt",
+    popular:95,
+    flavors:["bread","clean"],
+    tags:["基底","清爽","谷物香"],
+    desc:"清淡干净的谷物与面包香，是清爽拉格与轻盈艾尔的经典基底。",
+    usage:"占配方 60–100%（常见）。用于打底，让酒花与发酵香更突出。",
+    pairs:["适合与 Saaz / Hallertau 等传统花香啤酒花搭配。"],
+    tips:["大比例使用时注意充分滚沸与快速冷却，以减少 DMS 风险。"],
+    styles:["皮尔森（Pilsner）","Helles","Kölsch","Session Ale"]
+  },
+  {
+    id:"m_munich",
+    name:"慕尼黑麦芽（Munich）",
+    type:"malt",
+    popular:75,
+    flavors:["bread","caramel"],
+    tags:["麦香更浓","面包皮","坚果感"],
+    desc:"更浓郁的面包皮与坚果麦香，能明显提升酒体与“麦芽存在感”。",
+    usage:"占配方 10–60%。用来做“麦香骨架”，颜色也更偏琥珀。",
+    pairs:["与皮尔森麦芽组合是经典；配传统德系酒花更和谐。"],
+    tips:["与焦糖麦芽同用时注意甜度平衡，避免腻口。"],
+    styles:["Oktoberfest/Marzen","Bock","Amber Lager","Dunkel"]
+  },
+  {
+    id:"m_roasted_barley",
+    name:"烘烤大麦（Roasted Barley）",
+    type:"malt",
+    popular:60,
+    flavors:["roast"],
+    tags:["咖啡","黑巧","深色"],
+    desc:"典型咖啡与深烘烤香，带干爽苦感，是世涛的标志性风味来源。",
+    usage:"占配方 2–12%。少量用于上色与咖啡香，过量会更焦苦。",
+    pairs:["适合与英式啤酒花、厚酒体设计一起使用。"],
+    tips:["想更柔和可降低比例或用部分巧克力麦芽替代。"],
+    styles:["Stout","Porter","Imperial Stout"]
+  },
+
+  // 啤酒花
+  {
+    id:"h_citra",
+    name:"Citra",
+    type:"hop",
+    popular:98,
+    flavors:["citrus","tropical"],
+    tags:["西柚","青柠","热带水果"],
+    desc:"以西柚、青柠、芒果等热带柑橘著称，适合做主香，观感非常“果汁”。",
+    usage:"旋沉/whirlpool 与干投都很适配（干投 2–8 g/L 常见）。",
+    pairs:["经典组合：Citra + Mosaic / Simcoe；适合做 Hazy IPA 香气主轴。"],
+    tips:["想更“果汁”：配燕麦/小麦与果香型酵母；注意苦度与甜感平衡。"],
+    styles:["IPA","Hazy IPA","Pale Ale"]
+  },
+  {
+    id:"h_saaz",
+    name:"Saaz（萨兹）",
+    type:"hop",
+    popular:80,
+    flavors:["floral","spice"],
+    tags:["草本","花香","柔和辛香"],
+    desc:"捷克传统贵族花香啤酒花，草本与轻辛香很干净，适合清爽拉格。",
+    usage:"后段投花更突出花香与草本；苦感通常更柔和。",
+    pairs:["与 Hallertau / Tettnang 搭配很经典。"],
+    tips:["要突出“贵族花香”，配干净拉格发酵更好。"],
+    styles:["捷克皮尔森","德式拉格","Helles"]
+  },
+  {
+    id:"h_simcoe",
+    name:"Simcoe",
+    type:"hop",
+    popular:88,
+    flavors:["pine","citrus","tropical"],
+    tags:["松脂","柑橘","骨架型"],
+    desc:"松脂/树脂感明显，同时带柑橘与热带水果，是经典“结构骨架”型酒花。",
+    usage:"从苦花到干投都能用，用来做层次与骨架很强。",
+    pairs:["经典搭配：Citra、Centennial、Amarillo。"],
+    tips:["想做西海岸：更干更脆的发酵收口 + 干净苦度。"],
+    styles:["West Coast IPA","Double IPA","APA"]
+  },
+
+  // 酵母
+  {
+    id:"y_us05",
+    name:"美式艾尔酵母（US-05）",
+    type:"yeast",
+    popular:96,
+    flavors:["clean"],
+    tags:["干净","中性","突出酒花"],
+    desc:"发酵轮廓干净中性，非常适合把酒花香气放到舞台中央。",
+    usage:"18–22℃ 常见；充足溶氧与合理投菌可获得更干净的表现。",
+    pairs:["适合搭配几乎所有美式酒花（Citra/Mosaic/Simcoe 等）。"],
+    tips:["想更干爽：控制糖化与发酵度；避免过高温度产生杂味。"],
+    styles:["IPA","Pale Ale","Blonde Ale"]
+  },
+  {
+    id:"y_kveik_voss",
+    name:"Kveik（Voss）",
+    type:"yeast",
+    popular:85,
+    flavors:["citrus","tropical"],
+    tags:["高温快发","橙皮酯香","实验友好"],
+    desc:"可高温快速发酵，常带橙皮/柑橘酯香，适合果香型酒花表达。",
+    usage:"25–40℃ 都有人用；温度越高果香往往更明显。",
+    pairs:["适合搭配：Citra、Galaxy、Mosaic。"],
+    tips:["高温更快但要控温稳定；想更干净可降低温度。"],
+    styles:["Hazy IPA","Fruit Ale","Experimental Ale"]
+  },
+  {
+    id:"y_weizen",
+    name:"小麦啤酒酵母（Weizen）",
+    type:"yeast",
+    popular:70,
+    flavors:["banana","clove"],
+    tags:["香蕉","丁香","德式小麦灵魂"],
+    desc:"典型香蕉酯香与丁香酚香，是德式小麦风味的核心来源。",
+    usage:"常见 17–22℃；温度与工艺会影响香蕉/丁香比例。",
+    pairs:["配小麦麦芽与少量传统花香酒花，风味更干净。"],
+    tips:["不同酒厂会用不同策略偏香蕉/偏丁香，属于风格选择。"],
+    styles:["Hefeweizen","Weizenbock"]
+  },
+
+  // 辅料
+  {
+    id:"a_oats",
+    name:"燕麦（Oats）",
+    type:"adjunct",
+    popular:90,
+    flavors:["silky"],
+    tags:["顺滑","酒体","果汁感助推"],
+    desc:"提升顺滑口感与酒体，让浑浊 IPA 更“奶油感/果汁感”。",
+    usage:"占配方 5–20% 常见；比例高时注意过滤与糊床风险。",
+    pairs:["适合与果香型酒花 + 生物转化型酵母组合。"],
+    tips:["建议加稻壳降低糊床风险；想更干净口感可降低比例。"],
+    styles:["Hazy IPA","Oatmeal Stout"]
+  },
+  {
+    id:"a_orange_peel",
+    name:"橙皮（Orange Peel）",
+    type:"adjunct",
+    popular:68,
+    flavors:["citrus","spice"],
+    tags:["清新","比利时风格","香料感"],
+    desc:"带清新柑橘香与轻微辛香，常用于白啤等香料型风格。",
+    usage:"煮沸末段 5–10 分钟或旋沉添加；量不要过大避免苦涩。",
+    pairs:["适合搭配：香菜籽、比利时酵母。"],
+    tips:["品质好的橙皮香气更干净；叠加酒花柑橘时注意不要香水感。"],
+    styles:["Witbier","Spiced Ale"]
+  }
+];
+
+const TYPE_LABEL = { malt:"麦芽", hop:"啤酒花", yeast:"酵母", adjunct:"辅料" };
+const FLAVOR_LABEL = {
+  citrus:"柑橘", tropical:"热带水果", pine:"松脂/树脂", floral:"花香", spice:"香料",
+  caramel:"焦糖/太妃", roast:"烘烤/咖啡", bread:"面包/饼干", stonefruit:"核果",
+  banana:"香蕉/酯香", clove:"丁香/酚香", clean:"干净中性", silky:"顺滑口感"
+};
+
+const LS_THEME="paladin_theme", LS_FAVS="paladin_favs";
+const $=(s)=>document.querySelector(s);
+const grid=$("#grid"), q=$("#q"), typeSel=$("#type"), flavorSel=$("#flavor"), sortSel=$("#sort");
+const countText=$("#countText"), toast=$("#toast");
+const modalOverlay=$("#modalOverlay");
+const mName=$("#mName"), mDesc=$("#mDesc"), mTags=$("#mTags"), mType=$("#mType"), mFlavors=$("#mFlavors"), mStyles=$("#mStyles"), mUsage=$("#mUsage"), mPairs=$("#mPairs"), mTips=$("#mTips");
+const btnFav=$("#btnFav");
+
+function toastMsg(msg){
+  toast.textContent=msg;
+  toast.style.display="block";
+  clearTimeout(toast._t);
+  toast._t=setTimeout(()=>toast.style.display="none", 1500);
+}
+function loadTheme(){
+  const t=localStorage.getItem(LS_THEME)||"dark";
+  document.documentElement.setAttribute("data-theme", t==="light"?"light":"dark");
+}
+function toggleTheme(){
+  const cur=document.documentElement.getAttribute("data-theme")||"dark";
+  const next=cur==="light"?"dark":"light";
+  document.documentElement.setAttribute("data-theme", next);
+  localStorage.setItem(LS_THEME,next);
+  toastMsg(next==="light"?"已切换到浅色模式":"已切换到深色模式");
+}
+function getFavs(){ try{return JSON.parse(localStorage.getItem(LS_FAVS)||"[]")}catch{return[]} }
+function setFavs(arr){ localStorage.setItem(LS_FAVS, JSON.stringify(arr)); }
+function isFav(id){ return getFavs().includes(id); }
+function escapeHtml(str){
+  return (str||"").toString().replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[m]));
+}
+function dotColor(type){
+  if(type==="malt") return "var(--warn)";
+  if(type==="hop") return "var(--brand2)";
+  if(type==="yeast") return "var(--brand)";
+  return "rgba(255,255,255,.55)";
+}
+function norm(s){ return (s||"").toString().trim().toLowerCase(); }
+
+function filtered(){
+  let arr=DATA.slice();
+  const query=norm(q.value);
+  const t=typeSel.value, f=flavorSel.value;
+
+  if(t!=="all") arr=arr.filter(x=>x.type===t);
+  if(f!=="all") arr=arr.filter(x=>x.flavors.includes(f));
+
+  if(query){
+    arr=arr.filter(x=>{
+      const hay=[x.name,x.desc,x.usage,...(x.tags||[]),...(x.styles||[]),...(x.pairs||[]),...(x.tips||[])]
+        .join(" ").toLowerCase();
+      return hay.includes(query);
+    });
+  }
+
+  const s=sortSel.value;
+  if(s==="az") arr.sort((a,b)=>a.name.localeCompare(b.name,"zh"));
+  else if(s==="type") arr.sort((a,b)=>(a.type.localeCompare(b.type))||(b.popular-a.popular));
+  else arr.sort((a,b)=>(b.popular-a.popular)||(a.name.localeCompare(b.name,"zh")));
+
+  return arr;
+}
+
+function renderGrid(){
+  const arr=filtered();
+  grid.innerHTML = arr.map(item=>{
+    const chips = []
+      .concat((item.tags||[]).slice(0,3))
+      .concat((item.flavors||[]).slice(0,2).map(f=>FLAVOR_LABEL[f]||f))
+      .slice(0,4);
+    return `
+      <div class="tile" tabindex="0" role="button" aria-label="查看 ${escapeHtml(item.name)} 详情" data-id="${item.id}">
+        <div class="tileTop">
+          <div style="min-width:0;">
+            <div style="display:flex; align-items:center; gap:6px; min-width:0;">
+              <span class="dot" style="background:${dotColor(item.type)}"></span>
+              <h3 style="min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${escapeHtml(item.name)}</h3>
+            </div>
+            <p>${escapeHtml(item.desc)}</p>
+          </div>
+          <span class="chip">${TYPE_LABEL[item.type]}</span>
+        </div>
+        <div class="chips">
+          ${chips.map(c=>`<span class="chip">${escapeHtml(c)}</span>`).join("")}
+          ${isFav(item.id) ? `<span class="chip" title="已收藏">⭐</span>` : ``}
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  countText.textContent = `展示 ${arr.length} 条 / 共 ${DATA.length} 条`;
+  $("#statCount").textContent = DATA.length.toString();
+
+  // bind click/enter
+  grid.querySelectorAll(".tile").forEach(el=>{
+    el.addEventListener("click", ()=>openModal(el.dataset.id));
+    el.addEventListener("keydown", (e)=>{
+      if(e.key==="Enter" || e.key===" "){
+        e.preventDefault(); openModal(el.dataset.id);
+      }
+    });
+  });
+}
+
+function openModal(id){
+  const item = DATA.find(x=>x.id===id);
+  if(!item) return;
+
+  mName.textContent = item.name;
+  mDesc.textContent = item.desc;
+
+  const tagList = []
+    .concat((item.tags||[]).map(t=>t))
+    .concat((item.flavors||[]).map(f=>FLAVOR_LABEL[f]||f));
+
+  mTags.innerHTML = tagList.map(t=>`<span class="chip">${escapeHtml(t)}</span>`).join("");
+  mType.textContent = TYPE_LABEL[item.type] || item.type;
+  mFlavors.textContent = (item.flavors||[]).map(f=>FLAVOR_LABEL[f]||f).join("、") || "—";
+  mStyles.textContent = (item.styles||[]).join("、") || "—";
+  mUsage.textContent = item.usage || "—";
+
+  mPairs.innerHTML = (item.pairs||[]).length
+    ? `<ul style="margin:0; padding-left:18px; line-height:1.65;">${item.pairs.map(x=>`<li>${escapeHtml(x)}</li>`).join("")}</ul>`
+    : "—";
+  mTips.innerHTML = (item.tips||[]).length
+    ? `<ul style="margin:0; padding-left:18px; line-height:1.65;">${item.tips.map(x=>`<li>${escapeHtml(x)}</li>`).join("")}</ul>`
+    : "—";
+
+  btnFav.textContent = isFav(item.id) ? "★" : "☆";
+  btnFav.title = isFav(item.id) ? "取消收藏" : "加入收藏";
+  btnFav.dataset.id = item.id;
+
+  modalOverlay.style.display = "flex";
+  document.body.style.overflow = "hidden";
+
+  // update hash (方便分享)
+  location.hash = "ingredient-" + item.id;
+}
+
+function closeModal(){
+  modalOverlay.style.display = "none";
+  document.body.style.overflow = "";
+}
+
+function copyText(text, okMsg="已复制"){
+  navigator.clipboard.writeText(text).then(()=>toastMsg(okMsg)).catch(()=>toastMsg("复制失败：请手动复制"));
+}
+
+function init(){
+  loadTheme();
+  $("#year").textContent = new Date().getFullYear();
+
+  renderGrid();
+
+  // top cta
+  $("#btnPrimaryCta").addEventListener("click", ()=>location.href="#ingredients");
+  $("#btnGoIngredients").addEventListener("click", ()=>location.href="#ingredients");
+  $("#btnTheme").addEventListener("click", toggleTheme);
+
+  // search/filter
+  [q,typeSel,flavorSel,sortSel].forEach(el=>{
+    el.addEventListener("input", renderGrid);
+    el.addEventListener("change", renderGrid);
+  });
+  $("#btnClear").addEventListener("click", ()=>{ q.value=""; renderGrid(); q.focus(); });
+  $("#btnReset").addEventListener("click", ()=>{
+    q.value=""; typeSel.value="all"; flavorSel.value="all"; sortSel.value="popular";
+    renderGrid(); toastMsg("已重置筛选");
+  });
+
+  // modal controls
+  $("#btnClose").addEventListener("click", closeModal);
+  modalOverlay.addEventListener("click", (e)=>{
+    if(e.target === modalOverlay) closeModal();
+  });
+  window.addEventListener("keydown",(e)=>{
+    if(e.key==="Escape" && modalOverlay.style.display==="flex") closeModal();
+    if(e.key==="/" && document.activeElement!==q){
+      e.preventDefault(); q.focus();
+    }
+    if(e.key==="Escape" && document.activeElement===q && q.value){
+      q.value=""; renderGrid(); toastMsg("已清空搜索");
+    }
+    if(e.key.toLowerCase()==="t") toggleTheme();
+  });
+
+  // fav
+  btnFav.addEventListener("click", ()=>{
+    const id = btnFav.dataset.id;
+    if(!id) return;
+    const favs=getFavs();
+    const idx=favs.indexOf(id);
+    if(idx>=0){ favs.splice(idx,1); setFavs(favs); toastMsg("已取消收藏"); }
+    else { favs.unshift(id); setFavs(Array.from(new Set(favs))); toastMsg("已加入收藏"); }
+    btnFav.textContent = isFav(id) ? "★" : "☆";
+    renderGrid();
+  });
+
+  // copy note
+  $("#btnCopyNote").addEventListener("click", ()=>{
+    const id = btnFav.dataset.id;
+    const item = DATA.find(x=>x.id===id);
+    if(!item) return;
+    const text =
+`【${item.name}】
+类别：${TYPE_LABEL[item.type]}
+风味：${(item.flavors||[]).map(f=>FLAVOR_LABEL[f]||f).join("、")}
+适配风格：${(item.styles||[]).join("、")}
+使用建议：${item.usage||""}
+搭配：${(item.pairs||[]).join("；")}
+要点：${(item.tips||[]).join("；")}`;
+    copyText(text, "速记已复制");
+  });
+
+  // open google
+  $("#btnOpenGoogle").addEventListener("click", ()=>{
+    const id = btnFav.dataset.id;
+    const item = DATA.find(x=>x.id===id);
+    if(!item) return;
+    const kw = encodeURIComponent(item.name + " 精酿 原料 风味");
+    window.open("https://www.google.com/search?q=" + kw, "_blank");
+  });
+
+  // contact cta
+  $("#btnContactCta").addEventListener("click", ()=>location.href="#contact");
+  $("#btnCopyContact").addEventListener("click", ()=>{
+    const text = `帕洛丁 Paladin Brewing\n邮箱：${$("#contactEmail").textContent}\n微信：${$("#contactWechat").textContent}\n地址：${$("#contactAddr").textContent}`;
+    copyText(text, "联系信息已复制");
+  });
+  $("#btnOpenSearch").addEventListener("click", ()=>{
+    window.open("https://www.google.com/search?q=" + encodeURIComponent("帕洛丁 精酿"), "_blank");
+  });
+
+  $("#btnCopySite").addEventListener("click", ()=>{
+    copyText(location.href, "页面链接已复制");
+  });
+
+  $("#btnDownloadHint").addEventListener("click", ()=>{
+    toastMsg("上线建议：GitHub Pages / Netlify / Vercel（下面我会教你）");
+  });
+
+  // 支持通过 hash 直接打开某条详情
+  if(location.hash.startsWith("#ingredient-")){
+    const id = location.hash.replace("#ingredient-","");
+    if(DATA.some(x=>x.id===id)) openModal(id);
+  }
+}
+init();
+</script>
+</body>
+</html>
